@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(to top, #fbc2eb, #a6c1ee);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .hidden { display: none; }
+
+    h1 {
+        color: #fff;
+        font-size: 28px;
+        text-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    }
+
+    /* GIFT */
+    .gift {
+        font-size: 90px;
+        cursor: pointer;
+        animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+        0%,100% { transform: translateY(0); }
+        50% { transform: translateY(-12px); }
+    }
+
+    /* FLOATING ITEMS */
+    .float {
+        position: absolute;
+        bottom: -80px;
+        font-size: 40px;
+        animation: floatUp 6s linear forwards;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-120vh); opacity: 0; }
+    }
+
+    /* LETTER */
+    .letter {
+        width: 330px;
+        background: #fff;
+        padding: 25px;
+        border-radius: 18px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        animation: popIn 1.2s ease;
+    }
+
+    @keyframes popIn {
+        from { transform: scale(0); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    .letter h2 {
+        color: #ff5e78;
+    }
+
+    .letter p {
+        color: #444;
+        line-height: 1.6;
+    }
+</style>
+</head>
+
+<body onclick="startSurprise()">
+
+<!-- STEP 1 -->
+<div id="startText">
+    <h1>Tap on the screen 😍✨</h1>
+</div>
+
+<!-- STEP 2 -->
+<div id="giftSection" class="hidden">
+    <h1>Tap the Gift 🎁</h1>
+    <div class="gift" onclick="openGift(event)">🎁</div>
+</div>
+
+<!-- STEP 3 -->
+<div id="letterSection" class="hidden">
+    <div class="letter">
+        <h2>🎉 Happy Birthday 🎂</h2>
+        <p>
+            Dear <b>HAPPY BIRTHDAY MEERA</b>,<br><br>
+            Wishing a very happy birthday Meera 🤍  
+            Hope you have a wonderful year filled with joy,
+            love, and beautiful surprises 💖<br><br>
+            With all my love,<br>
+            <b>Devasena</b>
+        </p>
+    </div>
+</div>
+
+<!-- 🎵 SONG -->
+<audio id="birthdaySong">
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    let started = false;
+
+    function startSurprise() {
+        if (!started) {
+            started = true;
+            document.getElementById("startText").classList.add("hidden");
+            document.getElementById("giftSection").classList.remove("hidden");
+        }
+    }
+
+    function openGift(event) {
+        event.stopPropagation();
+
+        document.getElementById("giftSection").classList.add("hidden");
+
+        // 🎵 Play song immediately when balloons come out
+        let song = document.getElementById("birthdaySong");
+        song.volume = 0.6;
+        song.play();
+
+        // Balloons 🎈 + Butterflies 🦋 + Hearts ❤️
+        const items = ["🎈", "🦋", "❤️"];
+
+        for (let i = 0; i < 20; i++) {
+            let item = document.createElement("div");
+            item.className = "float";
+            item.innerHTML = items[Math.floor(Math.random() * items.length)];
+            item.style.left = Math.random() * 100 + "vw";
+            item.style.fontSize = (30 + Math.random() * 20) + "px";
+            item.style.animationDuration = (4 + Math.random() * 3) + "s";
+            document.body.appendChild(item);
+
+            setTimeout(() => item.remove(), 7000);
+        }
+
+        // Show letter after magic
+        setTimeout(() => {
+            document.getElementById("letterSection").classList.remove("hidden");
+        }, 1800);
+    }
+</script>
+
+</body>
+</html>
